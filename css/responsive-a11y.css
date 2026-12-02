@@ -1183,3 +1183,120 @@ html.js .curtain{
     border: 1px solid CanvasText;
   }
 }
+
+
+/* ── 19 · CRÉDITO WEB PREMIUM ── */
+.footer-bottom{
+  padding-block:44px 32px;
+  border-top:1px solid var(--border);
+  text-align:center;
+}
+
+.credit-group{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:14px;
+  max-width:720px;
+  margin:0 auto;
+}
+
+.client-brand{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:2px;
+  color:var(--ink);
+  font-weight:500;
+  letter-spacing:-.01em;
+}
+
+.client-name{
+  font-family:'Cormorant Garamond',Georgia,'Times New Roman',serif;
+  font-size:clamp(1.1rem,2.4vw,1.6rem);
+  line-height:1.2;
+  font-weight:600;
+  letter-spacing:-.02em;
+}
+
+.client-name .tm{
+  color:var(--gold);
+  letter-spacing:.06em;
+  font-weight:500;
+  font-size:.7em;
+}
+
+.client-year{
+  font-family:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  font-size:.76rem;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  color:var(--muted-aa);
+  font-weight:400;
+}
+
+.creator-credit{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  font-size:.8rem;
+  line-height:1.6;
+  color:var(--muted-aa);
+  font-weight:400;
+  letter-spacing:.04em;
+}
+
+.creator-label{
+  color:var(--muted-2);
+}
+
+.creator-link{
+  color:var(--ink-soft);
+  text-decoration:none;
+  border-bottom:1px solid var(--border-strong);
+  padding-bottom:1px;
+  transition:color var(--dur-fast),border-color var(--dur-fast);
+  font-weight:500;
+  letter-spacing:.04em;
+}
+
+.creator-link:hover{
+  color:var(--gold);
+  border-color:var(--gold);
+}
+
+.creator-link:focus-visible{
+  outline:2px solid var(--gold);
+  outline-offset:2px;
+  border-radius:1px;
+}
+
+.client-rights{
+  font-size:.76rem;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  color:var(--muted-aa);
+  font-weight:400;
+}
+
+@media (max-width: 640px){
+  .footer-bottom{
+    padding-block:28px 16px;
+  }
+  .credit-group{
+    gap:10px;
+  }
+  .client-name{
+    font-size:clamp(1rem,2vw,1.3rem);
+  }
+  .creator-credit{
+    flex-direction:column;
+    gap:4px;
+    text-align:center;
+  }
+  .creator-link{
+    padding-bottom:2px;
+  }
+}
+
+/* ── 20 · ALTO CONTRASTE (forced-colors) ── */
