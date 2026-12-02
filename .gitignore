@@ -1,0 +1,32 @@
+# Dependencias
+node_modules/
+
+# Build output
+_build/
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Environment
+.env
+.env.local
+
+# Mimosa / zcode hook internals (no versionar)
+.mimosa/
+
+# Scripts de migración (único uso, no parte del proyecto)
+extract.py
+add_responsive.py

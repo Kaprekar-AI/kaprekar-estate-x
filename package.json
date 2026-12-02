@@ -1,0 +1,20 @@
+{
+  "name": "kaprekar-estate-x",
+  "version": "1.0.0",
+  "description": "Kaprekar Estate.X · Real Estate Bridgers · Bizkaia — asesoría inmobiliaria privada en activos hoteleros, suelo, residencial singular y operaciones transfronterizas.",
+  "private": true,
+  "scripts": {
+    "build": "node build.js",
+    "dev": "node build.js --watch",
+    "start": "node build.js && npx http-server _build -p 3000"
+  },
+  "devDependencies": {
+    "clean-css": "^5.3.3",
+    "chokidar": "^4.0.3",
+    "terser": "^5.39.0",
+    "http-server": "^0.13.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

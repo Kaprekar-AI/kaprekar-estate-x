@@ -1,0 +1,432 @@
+/* ═════════════════════════════════════════════════════════
+   KAPREKAR ESTATE.X — Mejoras de responsividad, UX y a11y
+   Capa que se carga DESPUÉS de style.css para no tocar el original.
+   ═════════════════════════════════════════════════════════ */
+
+/* ── 0 · VARIABLES DE RESPONSIVIDAD ── */
+:root{
+  --kpk-break-xs: 480px;
+  --kpk-break-sm: 640px;
+  --kpk-break-md: 900px;
+  --kpk-break-lg: 1180px;
+  --kpk-nav-height-mobile: 64px;
+  --kpk-nav-height-desktop: 82px;
+}
+
+/* ── 1 · RESET Y BASE PARA MÓVIL PRIMERO ── */
+html{
+  -webkit-text-size-adjust: 100%; /* evita zoom automático en iOS */
+}
+
+body{
+  overflow-x: hidden;
+}
+
+/* ── 2 · NAVEGACIÓN MÓVIL (hamburguesa) ── */
+/* En móvil, el nav se reduce y aparece un botón hamburguesa que muestra
+   el menú completo como overlay. En desktop se conserva el comportamiento
+   actual del archivo principal. */
+
+.nav-in{
+  height: var(--kpk-nav-height-mobile);
+  padding-inline: 16px;
+}
+
+.nav-right{
+  gap: 12px;
+}
+
+.nav-right a.ct{
+  min-height: 28px;
+  padding: 6px 10px;
+  font-size: 9px;
+}
+
+/* Botón hamburguesa (solo móvil) */
+.nav-toggle{
+  display: none;
+  width: 44px;
+  height: 44px;
+  grid: place-items center;
+  background: transparent;
+  border: 1px solid var(--border-strong);
+  color: var(--ink-soft);
+  cursor: pointer;
+  border-radius: 0;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 10px;
+  line-height: 1;
+  transition: color var(--dur-fast), border-color var(--dur-fast);
+}
+
+.nav-toggle:hover,
+.nav-toggle:focus-visible{
+  color: var(--gold);
+  border-color: var(--gold);
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.nav-toggle .bar{
+  display: block;
+  width: 20px;
+  height: 2px;
+  background: currentColor;
+  border-radius: 1px;
+  position: relative;
+  transition: transform var(--dur-fast), opacity var(--dur-fast);
+}
+
+.nav-toggle .bar + .bar{
+  margin-top: 6px;
+}
+
+.nav-toggle.open .bar:first-child{
+  transform: translateY(6px) rotate(45deg);
+}
+
+.nav-toggle.open .bar:nth-child(2){
+  opacity: 0;
+}
+
+.nav-toggle.open .bar:last-child{
+  transform: translateY(-6px) rotate(-45deg);
+}
+
+/* Overlay de menú móvil */
+.nav-mobile-overlay{
+  position: fixed;
+  inset: 0;
+  z-index: 950;
+  background: color-mix(in srgb, var(--bg) 96%, transparent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--dur-base), visibility var(--dur-base);
+  flex-direction: column;
+  padding: env(safe-area-inset-top, 0) 16px 16px;
+}
+
+.nav-mobile-overlay.open{
+  opacity: 1;
+  visibility: visible;
+}
+
+.nav-mobile-list{
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding-block-start: calc(var(--kpk-nav-height-mobile) + 16px);
+}
+
+.nav-mobile-list li{
+  border-bottom: 1px solid var(--border);
+}
+
+.nav-mobile-list a{
+  display: block;
+  padding: 16px 20px;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  text-decoration: none;
+  transition: color var(--dur-fast), background-color var(--dur-fast);
+}
+
+.nav-mobile-list a:hover,
+.nav-mobile-list a:focus-visible{
+  color: var(--gold);
+  background: color-mix(in srgb, var(--gold) 6%, transparent);
+  outline: 2px solid var(--gold);
+  outline-offset: -4px;
+}
+
+.nav-mobile-list a.active{
+  color: var(--gold);
+}
+
+/* Cerrar menú móvil al tocar un enlace (JS lo gestiona) */
+html.nav-menu-open{
+  overflow: hidden;
+}
+
+html.nav-menu-open body{
+  overflow: hidden;
+}
+
+/* ── 3 · HERO RESPONSIVO ── */
+.hero{
+  min-height: 100svh;
+  padding-top: calc(var(--kpk-nav-height-mobile) + 40px);
+  padding-bottom: 40px;
+}
+
+.hero h1{
+  font-size: clamp(2.2rem, 9vw, 4.2rem);
+}
+
+.hero-sub{
+  font-size: clamp(0.95rem, 4vw, 1.05rem);
+  padding-inline: 12px;
+}
+
+.hero-cta a{
+  font-size: 10px;
+  padding: 12px 24px;
+  min-height: 44px; /* objetivo táctil mínimo 44×44 (WCAG 2.2 2.5.8) */
+}
+
+/* ── 4 · SECCIONES: PADDING Y GRIDS ADAPTATIVOS ── */
+section[id]{
+  scroll-margin-top: calc(var(--kpk-nav-height-mobile) + 12px);
+}
+
+.mand-grid,
+.ptn-grid,
+.nres-steps,
+.how-grid,
+.firm-grid,
+.how-times,
+.compliance-grid,
+.estx-grid{
+  gap: 1px;
+}
+
+.mand-card,
+.ptn-c,
+.nres-s,
+.how-cell,
+.firm-cell{
+  min-height: auto;
+}
+
+/* En tablets y desktop, los grids de 4 columnas se reducen si es necesario */
+@media (max-width: 760px){
+  .method-steps{
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ── 5 · FORMULARIOS Y CALCULADORAS ── */
+.fld input[type="text"],
+.fld select{
+  min-height: 48px; /* objetivo táctil mínimo */
+  font-size: 16px; /* evita zoom automático en iOS al enfocar */
+  border-radius: 0;
+}
+
+.res-btn{
+  min-height: 48px;
+  font-size: 10px;
+  padding: 12px 16px;
+}
+
+/* Feedback visual de foco mejorado en formularios */
+.fld input:focus-visible,
+.fld select:focus-visible,
+.res-btn:focus-visible,
+.btn:focus-visible,
+.copy-btn:focus-visible,
+.tpl-dl:focus-visible{
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+  border-color: var(--gold);
+}
+
+/* ── 6 · ACCESIBILIDAD: FOCUS VISIBLE Y TAMAÑO DE OBJETIVO ── */
+a,
+button,
+[role="button"],
+[role="tab"],
+[role="menuitem"]{
+  min-height: 44px;
+  min-width: 44px;
+}
+
+.nav-right a.ct,
+.f-col a,
+.footer-legal a,
+.footer-legal-btn,
+.estx-links a,
+.tpl-dl,
+.copy-btn,
+.sec-exit a{
+  padding-block: 8px;
+  padding-inline: 10px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+
+/* Skip link más visible y accesible */
+.skip-link{
+  z-index: 9999;
+  padding: 14px 24px;
+  font-size: 13px;
+}
+
+/* ── 7 · MODAL: FOCO Y CIERRE ── */
+.modal{
+  max-height: 90vh;
+}
+
+.modal-close{
+  min-height: 44px;
+  min-width: 44px;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  font-size: 18px;
+  line-height: 1;
+}
+
+.modal-body h4{
+  font-size: 0.9rem;
+}
+
+/* ── 8 · COOKIE BANNER: TAMAÑO TÁCTIL ── */
+.btn{
+  min-height: 48px;
+  font-size: 10px;
+}
+
+.cookie-actions .btn{
+  flex: 1;
+  min-width: 0;
+}
+
+/* ── 9 · IMÁGENES Y RECURSOS ── */
+/* Si se añade una img con lazy loading, asegurar que no cause CLS */
+img[loading="lazy"]{
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+/* ── 10 · TIEMPOS DE CARGA ── */
+/* Preload crítico: fuentes ya están en el HTML principal.
+   Aquí evitamos que el scroll esté bloqueado innecesariamente. */
+html.js .curtain{
+  /* El telón se gestiona con JS; asegurar que no bloquee el contenido */
+  display: none;
+}
+
+/* ── 11 · TABLET Y DESKTOP: MENÚ DESPLIEGUE ── */
+@media (min-width: 901px){
+  .nav-toggle{
+    display: none !important;
+  }
+  .nav-mobile-overlay{
+    display: none !important;
+  }
+  .nav-in{
+    height: var(--kpk-nav-height-desktop);
+    padding-inline: 32px;
+  }
+}
+
+/* ── 12 · MÓVIL: MENÚ HAMBURGUESA ACTIVO ── */
+@media (max-width: 900px){
+  .nav-toggle{
+    display: grid;
+  }
+
+  .nav-right{
+    display: none; /* se oculta, se muestra en overlay */
+  }
+
+  .nav-tools{
+    gap: 8px;
+  }
+
+  .tool-btn{
+    width: 40px;
+    height: 40px;
+    font-size: 9px;
+  }
+
+  .nav-mobile-overlay.open{
+    display: flex;
+  }
+
+  /* Ajustar padding de secciones en móvil */
+  .mand,
+  .ptn,
+  .nres,
+  .how,
+  .persp,
+  .firm,
+  .estx,
+  .contact,
+  .mex{
+    padding-inline: 16px;
+  }
+
+  .wrap{
+    padding-inline: 16px;
+  }
+
+  /* H1 y H2 más compactos en móvil */
+  h1{
+    font-size: clamp(2rem, 10vw, 3.2rem);
+  }
+  h2{
+    font-size: clamp(1.6rem, 6vw, 2.6rem);
+  }
+
+  /* Grids de una columna en móvil */
+  .method-steps{
+    grid-template-columns: 1fr;
+  }
+
+  .calc-grid{
+    grid-template-columns: 1fr;
+  }
+
+  .gl-list{
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ── 13 · ORIENTACIÓN PAISAJE EN MÓVIL ── */
+@media (max-width: 900px) and (orientation: landscape){
+  .hero{
+    min-height: auto;
+    padding-top: calc(var(--kpk-nav-height-mobile) + 20px);
+    padding-bottom: 20px;
+  }
+  .hero h1{
+    font-size: clamp(1.8rem, 6vw, 3rem);
+  }
+}
+
+/* ── 14 · PREFERS-REDUCED-MOTION: DESACTIVAR ANIMACIONES DE CORTESÍA ── */
+@media (prefers-reduced-motion: reduce){
+  .nav-toggle .bar{
+    transition: none;
+  }
+  .nav-mobile-overlay{
+    transition: none;
+  }
+}
+
+/* ── 15 · ALTO CONTRASTE (forced-colors) ── */
+@media (forced-colors: active){
+  :root{
+    --gold: Highlight;
+    --ink: CanvasText;
+    --bg: Canvas;
+    --border: Highlight;
+  }
+  a, button, [role="button"]{
+    forced-color-adjust: none;
+    border: 1px solid CanvasText;
+  }
+}
