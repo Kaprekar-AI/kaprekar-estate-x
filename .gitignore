@@ -30,3 +30,7 @@ Thumbs.db
 # Scripts de migración (único uso, no parte del proyecto)
 extract.py
 add_responsive.py
+semantic_improvements.py
+footer_improvements.py
+footer_social.py
+footer_final.py
