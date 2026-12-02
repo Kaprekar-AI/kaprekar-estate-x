@@ -20,11 +20,13 @@ const DIST = path.join(ROOT, "_build");
 
 const SRC_CSS = path.join(SRC, "css", "style.css");
 const SRC_CSS_RESPONSIVE = path.join(SRC, "css", "responsive-a11y.css");
+const SRC_CSS_TYPOGRAPHY = path.join(SRC, "css", "typography.css");
 const SRC_JS = path.join(SRC, "js", "main.js");
 const SRC_HTML = path.join(SRC, "index.html");
 
 const DIST_CSS = path.join(DIST, "css", "style.min.css");
 const DIST_CSS_RESPONSIVE = path.join(DIST, "css", "responsive-a11y.min.css");
+const DIST_CSS_TYPOGRAPHY = path.join(DIST, "css", "typography.min.css");
 const DIST_JS = path.join(DIST, "js", "main.min.js");
 const DIST_HTML = path.join(DIST, "index.html");
 
@@ -64,6 +66,18 @@ function minifyCss() {
   fs.writeFileSync(DIST_CSS_RESPONSIVE, minifiedResp.styles, "utf8");
   const sizeResp = fs.statSync(DIST_CSS_RESPONSIVE).size;
   console.log(`[css] responsive-a11y.css -> css/responsive-a11y.min.css (${sizeResp} bytes)`);
+
+  // typography.css (sistema tipográfico variable y fluido)
+  ensureDir(path.dirname(DIST_CSS_TYPOGRAPHY));
+  const cssTypo = fs.readFileSync(SRC_CSS_TYPOGRAPHY, "utf8");
+  const minifiedTypo = new CleanCSS({
+    level: 2,
+    rebase: false,
+    relativeTo: path.dirname(SRC_CSS_TYPOGRAPHY),
+  }).minify(cssTypo);
+  fs.writeFileSync(DIST_CSS_TYPOGRAPHY, minifiedTypo.styles, "utf8");
+  const sizeTypo = fs.statSync(DIST_CSS_TYPOGRAPHY).size;
+  console.log(`[css] typography.css -> css/typography.min.css (${sizeTypo} bytes)`);
 }
 
 function minifyJs() {
@@ -100,6 +114,10 @@ function copyHtml() {
   html = html.replace(
     '<link rel="stylesheet" href="css/responsive-a11y.css">',
     '<link rel="stylesheet" href="css/responsive-a11y.min.css">'
+  );
+  html = html.replace(
+    '<link rel="stylesheet" href="css/typography.css">',
+    '<link rel="stylesheet" href="css/typography.min.css">'
   );
   html = html.replace(
     '<script src="js/main.js" defer></script>',

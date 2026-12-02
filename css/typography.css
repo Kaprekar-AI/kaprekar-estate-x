@@ -1,0 +1,162 @@
+/* ═════════════════════════════════════════════════════════
+   KAPREKAR ESTATE.X — Sistema tipográfico variable y fluido
+   Capa que se carga DESPUÉS de style.css y responsive-a11y.css.
+   ═════════════════════════════════════════════════════════ */
+
+/* ── 0 · VARIABLES TIPOGRÁFICAS ── */
+:root{
+  /* Escala de tipos (clamp: mínimo, ideal, máximo) */
+  --tx-fs-h1: clamp(2.2rem, 6vw + 1rem, 4.8rem);
+  --tx-fs-h2: clamp(1.8rem, 4vw + 1rem, 3.3rem);
+  --tx-fs-h3: clamp(1.25rem, 2vw + .5rem, 1.7rem);
+  --tx-fs-h4: clamp(1rem, 1.5vw + .25rem, 1.2rem);
+  --tx-fs-lead: clamp(1rem, .94rem + .3vw, 1.1rem);
+  --tx-fs-prose: clamp(.93rem, .9rem + .15vw, .98rem);
+  --tx-fs-note: .875rem;
+  --tx-fs-card: clamp(.86rem, .84rem + .1vw, .9rem);
+  --tx-fs-micro: .875rem;
+
+  /* Pesos de fuentes variables (Inter, Cormorant Garamond, JetBrains Mono) */
+  --tx-wght-light: 300;
+  --tx-wght-regular: 400;
+  --tx-wght-medium: 500;
+  --tx-wght-semibold: 600;
+  --tx-wght-bold: 700;
+
+  /* Anchura de fuente (solo para fuentes que lo soporten) */
+  --tx-width-normal: 100;
+  --tx-width-condensed: 85;
+  --tx-width-expanded: 110;
+
+  /* Interlineado */
+  --tx-lh-tight: 1.08;
+  --tx-lh-snug: 1.25;
+  --tx-lh-normal: 1.7;
+  --tx-lh-relaxed: 1.85;
+
+  /* Medida de lectura (max-width) */
+  --tx-measure-lead: 58ch;
+  --tx-measure-prose: 64ch;
+  --tx-measure-note: 66ch;
+  --tx-measure-card: 52ch;
+}
+
+/* ── 1 · FUENTES VARIABLES: font-variation-settings ── */
+/* Inter: peso variable (wght 300-700) */
+.font-var-inter{
+  font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  font-variation-settings: 'wght' var(--tx-wght-regular), 'wdth' var(--tx-width-normal);
+  font-optical-sizing: auto;
+}
+
+/* Cormorant Garamond: peso e itálica variable (wght 0-700, ital 0-1) */
+.font-var-serif{
+  font-family: 'Cormorant Garamond', ui-serif, Georgia, 'Times New Roman', serif;
+  font-variation-settings: 'wght' var(--tx-wght-regular), 'ital' 0;
+  font-optical-sizing: auto;
+}
+
+/* JetBrains Mono: peso variable (wght 300-700) */
+.font-var-mono{
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-variation-settings: 'wght' var(--tx-wght-regular);
+  font-optical-sizing: auto;
+}
+
+/* ── 2 · CLASES UTILITARIAS DE PESO ── */
+.font-light{font-variation-settings: 'wght' var(--tx-wght-light), 'wdth' var(--tx-width-normal);}
+.font-regular{font-variation-settings: 'wght' var(--tx-wght-regular), 'wdth' var(--tx-width-normal);}
+.font-medium{font-variation-settings: 'wght' var(--tx-wght-medium), 'wdth' var(--tx-width-normal);}
+.font-semibold{font-variation-settings: 'wght' var(--tx-wght-semibold), 'wdth' var(--tx-width-normal);}
+.font-bold{font-variation-settings: 'wght' var(--tx-wght-bold), 'wdth' var(--tx-width-normal);}
+
+.font-condensed{font-variation-settings: 'wght' var(--tx-wght-regular), 'wdth' var(--tx-width-condensed);}
+.font-expanded{font-variation-settings: 'wght' var(--tx-wght-regular), 'wdth' var(--tx-width-expanded);}
+
+/* ── 3 · TIPOS FLUIDOS (clamp, sin media queries brutales) ── */
+h1{
+  font-size: var(--tx-fs-h1);
+  line-height: var(--tx-lh-tight);
+  letter-spacing: -.015em;
+  text-wrap: balance;
+}
+
+h2{
+  font-size: var(--tx-fs-h2);
+  line-height: var(--tx-lh-tight);
+  letter-spacing: -.01em;
+  text-wrap: balance;
+}
+
+h3{
+  font-size: var(--tx-fs-h3);
+  line-height: var(--tx-lh-snug);
+  letter-spacing: -.005em;
+  text-wrap: balance;
+}
+
+h4{
+  font-size: var(--tx-fs-h4);
+  line-height: var(--tx-lh-snug);
+  letter-spacing: -.005em;
+  text-wrap: balance;
+}
+
+.lead{
+  font-size: var(--tx-fs-lead);
+  line-height: var(--tx-lh-normal);
+  max-width: var(--tx-measure-lead);
+  text-wrap: pretty;
+}
+
+.prose{
+  font-size: var(--tx-fs-prose);
+  line-height: var(--tx-lh-relaxed);
+  max-width: var(--tx-measure-prose);
+  text-wrap: pretty;
+}
+
+.note{
+  font-size: var(--tx-fs-note);
+  line-height: var(--tx-lh-normal);
+  max-width: var(--tx-measure-note);
+  text-wrap: pretty;
+}
+
+.card-text{
+  font-size: var(--tx-fs-card);
+  line-height: var(--tx-lh-normal);
+  max-width: var(--tx-measure-card);
+  text-wrap: pretty;
+}
+
+/* ── 4 · EVITAR HUÉRFANAS EN TITULARES ── */
+.stmt-line,.hero h1,.firm-head h2,.mand-head h2,.ptn-head h2,
+.nres-head h2,.how-head h2,.persp-head h2,.estx-head h2,.res-head h2{
+  text-wrap: balance;
+}
+
+p,.mand-card p,.ptn-c p,.nres-s p,.how-cell p,.firm-cell p{
+  text-wrap: pretty;
+}
+
+/* ── 5 · SOBRESCRIBIR SISTEMA EXISTENTE CON VARIABLES ── */
+:root{
+  --tx-fs-lead:clamp(1rem,.94rem + .3vw,1.1rem);
+  --tx-fs-prose:clamp(.93rem,.9rem + .15vw,.98rem);
+  --tx-fs-note:.875rem;
+  --tx-fs-card:clamp(.86rem,.84rem + .1vw,.9rem);
+  --tx-lh-lead:1.72;--tx-lh-prose:1.8;--tx-lh-note:1.75;--tx-lh-card:1.7;
+  --tx-measure-lead:58ch;--tx-measure-prose:64ch;--tx-measure-note:66ch;
+  --tx-para:1.1em;
+}
+
+/* ── 6 · ACCESIBILIDAD: forced-colors ── */
+@media (forced-colors: active){
+  :root{
+    --tx-wght-regular: 400;
+  }
+  h1,h2,h3,h4,.lead,.prose,.note,.card-text{
+    forced-color-adjust: auto;
+  }
+}
