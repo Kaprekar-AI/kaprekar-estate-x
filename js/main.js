@@ -70,6 +70,60 @@ if(matchMedia('(hover:hover) and (pointer:fine)').matches&&!matchMedia('(prefers
 const toNextBtn=document.getElementById('toNext'),heroEl=document.querySelector('.hero');
 // Anclas de navegación en orden documental
 const SECTIONS=['top','metodo','firma','mandatos','mexico','partners','noresidente','operativa','persp','estatex','recursos','contacto'];
+
+// Breadcrumbs: jerarquía por sección
+const BREADCRUMBS_MAP={
+  top:['Inicio'],
+  metodo:['Inicio','Método'],
+  firma:['Inicio','La firma'],
+  mandatos:['Inicio','Mandatos'],
+  mexico:['Inicio','México'],
+  partners:['Inicio','Partners'],
+  noresidente:['Inicio','No residentes'],
+  operativa:['Inicio','Operativa'],
+  persp:['Inicio','Perspectiva'],
+  stmt:['Inicio','Declaración'],
+  estatex:['Inicio','Estate.X'],
+  recursos:['Inicio','Recursos'],
+  contacto:['Inicio','Contacto'],
+};
+const BREADCRUMB_LABELS={
+  es:{top:'Inicio',metodo:'Método',firma:'La firma',mandatos:'Mandatos',mexico:'México',partners:'Partners',noresidente:'No residentes',operativa:'Operativa',persp:'Perspectiva',stmt:'Declaración',estatex:'Estate.X',recursos:'Recursos',contacto:'Contacto'},
+  en:{top:'Home',metodo:'Method',firma:'The firm',mandatos:'Mandates',mexico:'Mexico',partners:'Partners',noresidente:'Non-residents',operativa:'How it works',persp:'Perspective',stmt:'Statement',estatex:'Estate.X',recursos:'Resources',contacto:'Contact'},
+  fr:{top:'Accueil',metodo:'Méthode',firma:'Le cabinet',mandatos:'Mandats',mexico:'Mexique',partners:'Partners',noresidente:'Non-résidents',operativa:'Fonctionnement',persp:'Perspective',stmt:'Déclaration',estatex:'Estate.X',recursos:'Ressources',contacto:'Contact'},
+  eu:{top:'Hasiera',metodo:'Metodoa',firma:'Entitatea',mandatos:'Mandatuak',mexico:'Mexiko',partners:'Batzordeak',noresidente:'Ez den inbertitzaileak',operativa:'Nola egiten dugu',persp:'Ikuspegia',stmt:'Deklarazioa',estatex:'Estate.X',recursos:'Baliabideak',contacto:'Harremanetan'},
+};
+function getBreadcrumbLabel(sectionId,lang){
+  const l=BREADCRUMB_LABELS[lang]||BREADCRUMB_LABELS.es;
+  return l[sectionId]||sectionId;
+}
+function updateBreadcrumbs(activeId){
+  const nav=document.querySelector('.breadcrumbs');
+  const ol=document.querySelector('.breadcrumbs-list');
+  if(!nav||!ol)return;
+  const lang=document.documentElement.getAttribute('lang')||'es';
+  const path=BREADCRUMBS_MAP[activeId]||['Inicio'];
+  ol.innerHTML='';
+  path.forEach((id,i)=>{
+    const li=document.createElement('li');
+    li.className='breadcrumb-item'+(i===path.length-1?' breadcrumb-current':'');
+    if(i===path.length-1){
+      li.setAttribute('aria-current','page');
+      li.textContent=getBreadcrumbLabel(id,lang);
+    }else{
+      const a=document.createElement('a');
+      a.href='#'+id;
+      a.textContent=getBreadcrumbLabel(id,lang);
+      li.appendChild(a);
+      const sep=document.createElement('span');
+      sep.className='breadcrumb-separator';
+      sep.setAttribute('aria-hidden','true');
+      sep.textContent='›';
+      li.appendChild(sep);
+    }
+    ol.appendChild(li);
+  });
+}
 function goToSection(dir){
   const y=window.scrollY,vh=window.innerHeight,smooth=!matchMedia('(prefers-reduced-motion: reduce)').matches;
   const tops=SECTIONS.map(id=>{
@@ -115,6 +169,19 @@ function onScrollFrame(){
       philNum.style.transform=`translate(-50%,calc(-50% + ${(progress-0.5)*70}px))`;
     }
   }
+  // Actualizar breadcrumbs según sección activa en viewport
+  let activeId='top';
+  for(const id of SECTIONS){
+    const el=document.getElementById(id);
+    if(el){
+      const r=el.getBoundingClientRect();
+      if(r.top<=window.innerHeight*0.35 && r.bottom>=window.innerHeight*0.35){
+        activeId=id;break;
+      }
+    }
+  }
+  updateBreadcrumbs(activeId);
+
   scrollRaf=null;
 }
 window.addEventListener('scroll',()=>{if(!scrollRaf)scrollRaf=requestAnimationFrame(onScrollFrame)},{passive:true});
